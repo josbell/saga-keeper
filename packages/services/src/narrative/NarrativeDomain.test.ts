@@ -216,6 +216,20 @@ describe('NarrativeDomain.processTurn — move (strong-hit)', () => {
     expect(turn.narration).toBe(AI_NARRATION)
   })
 
+  it('passes the rolled dice and resolved outcome to the AI gateway', async () => {
+    await domain.processTurn('camp-1', { type: 'move', moveId: 'face-danger', statKey: 'edge' })
+    expect(ai.complete.mock.calls[0]![0].move).toEqual({
+      moveId: 'face-danger',
+      moveName: 'Face Danger',
+      statKey: 'edge',
+      stat: STRONG_HIT_ROLL.modifier,
+      actionDie: STRONG_HIT_ROLL.actionDie,
+      challengeDice: STRONG_HIT_ROLL.challengeDice,
+      result: 'strong-hit',
+      match: false,
+    })
+  })
+
   it('statDeltas reflects move consequences (momentum +1 on strong-hit face-danger)', async () => {
     const turn = await domain.processTurn('camp-1', {
       type: 'move',

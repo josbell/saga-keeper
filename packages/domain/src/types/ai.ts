@@ -60,12 +60,30 @@ export interface CompletionOptions {
   stream?: boolean
 }
 
+/**
+ * The move roll already rolled and resolved by L3 for this turn.
+ * Lets a gateway narrate the actual dice and outcome rather than guessing them.
+ */
+export interface MoveRollContext {
+  moveId: string
+  moveName: string
+  statKey?: string
+  /** The stat value added to the action die */
+  stat: number
+  actionDie: number
+  challengeDice: [number, number]
+  result: 'strong-hit' | 'weak-hit' | 'miss'
+  match: boolean
+}
+
 export interface CompletionRequest {
   intent: AIIntent
   context: GameContext
   userMessage?: string
   history?: Message[]
   options?: CompletionOptions
+  /** Present for `skald.move` turns */
+  move?: MoveRollContext
 }
 
 export interface CompletionResponse {

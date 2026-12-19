@@ -13,6 +13,7 @@ import type {
   SessionEvent,
   SessionEventType,
   DiceRoll,
+  MoveRollContext,
   Odds,
 } from '@saga-keeper/domain'
 import type { IOracleService } from '../oracle/OracleService'
@@ -109,10 +110,21 @@ export class NarrativeDomain implements INarrativeDomain {
 
     // ── Phase 3: Resolve move (move only) ─────────────────────────────────────
     let outcome: ReturnType<typeof this.plugin.moves.resolve> | undefined
+    let moveRoll: MoveRollContext | undefined
     if (action.type === 'move' && diceRoll) {
       const move = this.plugin.moves.getAll().find((m) => m.id === action.moveId)
       if (!move) throw new Error(`Unknown move: "${action.moveId}"`)
       outcome = this.plugin.moves.resolve(move, diceRoll, character)
+      moveRoll = {
+        moveId: move.id,
+        moveName: move.name,
+        ...(action.statKey !== undefined && { statKey: action.statKey }),
+        stat: diceRoll.modifier,
+        actionDie: diceRoll.actionDie,
+        challengeDice: diceRoll.challengeDice,
+        result: outcome.result,
+        match: outcome.match,
+      }
     }
 
     // ── Phase 4: Assemble GameContext ─────────────────────────────────────────
@@ -167,6 +179,7 @@ export class NarrativeDomain implements INarrativeDomain {
         intent,
         context,
         ...(action.userText !== undefined && { userMessage: action.userText }),
+        ...(moveRoll && { move: moveRoll }),
       })
       narration = response.text
       tokensUsed = response.tokensUsed

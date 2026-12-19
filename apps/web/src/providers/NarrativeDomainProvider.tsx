@@ -3,7 +3,7 @@ import { NarrativeDomain, OracleService, DiceService, type INarrativeDomain } fr
 import { LocalAdapter } from '@saga-keeper/storage'
 import { ironswornPlugin } from '@saga-keeper/ruleset-ironsworn'
 import type { Campaign, CampaignSummary, CharacterState, SessionEvent } from '@saga-keeper/domain'
-import { OfflineAIGateway } from './OfflineAIGateway'
+import { createAIGateway } from './createAIGateway'
 
 // ── Context ───────────────────────────────────────────────────────────────────
 
@@ -31,13 +31,14 @@ interface NarrativeDomainProviderProps {
  * Architecture notes:
  * - DiceService is a singleton object — NOT a class; do not call `new DiceService()`
  * - OracleService takes `rand?: () => number` — constructed with no args (uses Math.random)
- * - OfflineAIGateway.getTier() returns 'offline'; NarrativeDomain skips AI calls entirely
+ * - The AI gateway is offline by default (NarrativeDomain skips AI calls entirely);
+ *   VITE_NARRATOR=skald-api opts into the Ironsworn Skald API (see createAIGateway)
  */
 export function NarrativeDomainProvider({ children }: NarrativeDomainProviderProps) {
   const ctx = useMemo(() => {
     const storage = new LocalAdapter()
     const oracle = new OracleService()
-    const ai = new OfflineAIGateway()
+    const ai = createAIGateway(import.meta.env)
     // DiceService is a plain object (not a class) — pass the singleton directly
     const narrativeDomain = new NarrativeDomain(storage, ironswornPlugin, ai, oracle, DiceService)
 

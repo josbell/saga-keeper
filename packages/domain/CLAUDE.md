@@ -23,7 +23,7 @@ All types live in `src/types/`. Import via `@saga-keeper/domain` (barrel export 
 | `dice.ts` | `DiceRollRequest`, `DiceRoll`, `DieType` |
 | `oracle.ts` | `OracleTable`, `OracleEntry`, `OracleRoll`, `FatesResult`, `Odds` |
 | `ruleset.ts` | `RulesetPlugin`, `RulesetManifest`, `Move`, `MoveOutcome`, `Asset`, `CreationStep`, `ValidationResult`, `SceneContext`, `RulesetFeature`, `MoveCategory`, `AssetType`, `CreationStepComponent` |
-| `ai.ts` | `AIGateway`, `ProviderAdapter`, `CompletionRequest`, `CompletionResponse`, `StreamChunk`, `GameContext`, `AITier`, `AIIntent`, `NarrativeTone`, `ProviderCapabilities`, `Message`, `CompletionOptions`, `EventGenerationContext`, `NPCGenerationContext` |
+| `ai.ts` | `AIGateway`, `ProviderAdapter`, `CompletionRequest`, `CompletionResponse`, `StreamChunk`, `GameContext`, `AITier`, `AIIntent`, `NarrativeTone`, `ProviderCapabilities`, `Message`, `CompletionOptions`, `MoveRollContext`, `EventGenerationContext`, `NPCGenerationContext` |
 | `storage.ts` | `StorageAdapter`, `CampaignArchive` |
 | `coop.ts` | `CoopSession`, `CoopMode`, `PresenceState`, `TurnLockState`, `CharacterPatch`, `RealtimeEvent` |
 

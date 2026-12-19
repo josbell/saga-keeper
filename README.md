@@ -98,6 +98,8 @@ Three tiers, user-selectable in settings:
 
 Provider is configurable. MVP ships with Anthropic (proxied). OpenAI and local (Ollama) adapters planned for v2. Custom model slot reserved — see `packages/ai-gateway/src/adapters/`.
 
+**Ironsworn Skald API (opt-in).** The Skald screen can narrate move rolls with the fine-tuned local model from the Ironsworn Skald project: start the dev server with `VITE_NARRATOR=skald-api`. Default behavior (offline) is unchanged. See [docs/skald-api-narrator.md](docs/skald-api-narrator.md).
+
 ---
 
 ## Co-op
